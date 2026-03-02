@@ -18,6 +18,29 @@ graph TD
     E --> R["📝 全工程レポート\n＋ GitHubにPush"]
 ```
 
+## GitHubリポジトリ経由で受け取った場合
+
+> [!IMPORTANT]
+> 別の場所でパイプラインを実行済みのGitHubリポジトリ（構成案・コメント分析・逆解析等）を受け取った場合、**まずNotebookLMに参考動画を投入する**。
+> リポジトリにYouTubeリンクやコメントデータが含まれていたら、それもソースとして追加する。
+
+### 手順
+
+1. **リポジトリをクローン**して中身を確認する
+2. **NotebookLMにノートブックを新規作成**:
+   ```
+   mcp_notebooklm_notebook_create(title="{テーマ名}")
+   ```
+3. **参考動画URLをソースとして追加**（リポのREADMEや構成案からURL抽出）:
+   ```
+   mcp_notebooklm_source_add(notebook_id="{id}", source_type="url", url="{YouTube URL}", wait=True)
+   ```
+4. **コメントデータがあれば**テキストソースとして追加:
+   ```
+   mcp_notebooklm_source_add(notebook_id="{id}", source_type="text", text="{コメントデータ}", title="YouTubeコメント")
+   ```
+5. notebook_id を記録し、以降の台本作成（script-writingスキル）で活用する
+
 ## 2つの独立ブランチ
 
 > [!IMPORTANT]
